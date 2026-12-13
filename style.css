@@ -46,55 +46,6 @@ h2 {
   margin-bottom: 12px;
 }
 
-/* Zaglavlje sa naslovom i kompaktnim dugmetom desno */
-.header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.header-row h1 {
-  margin-bottom: 0;
-}
-
-.btn-brzo-kreiranje,
-.btn-nazad {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background-color: var(--bg-card);
-  color: var(--light-green);
-  border: 1px solid var(--border-color);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.2s ease-in-out;
-}
-
-.btn-brzo-kreiranje:hover,
-.btn-nazad:hover {
-  background-color: var(--hover-green);
-  color: #ffffff;
-}
-
-.brzo-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.brzo-header h2 {
-  margin-bottom: 0;
-}
-
 /* Uklanjanje strelica (spinera) sa polja za unnošenje brojeva */
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
@@ -421,12 +372,6 @@ input:focus {
 
   .expander summary {
     font-size: 1.4rem;
-  }
-
-  .btn-brzo-kreiranje,
-  .btn-nazad {
-    padding: 5px 8px;
-    font-size: 0.82rem;
   }
 
   .participant-row {
