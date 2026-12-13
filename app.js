@@ -31,7 +31,6 @@ function ukloniKvacice(str) {
     .replace(/ž/g, 'z').replace(/Ž/g, 'Z');
 }
 
-// Pomoćna funkcija za preuzimanje slike preko bloba (da radi pouzdano na mobilnim uređajima)
 async function preuzmiQR(url, nazivFajla) {
   try {
     const response = await fetch(url);
@@ -49,7 +48,6 @@ async function preuzmiQR(url, nazivFajla) {
   }
 }
 
-// Pomoćna funkcija za deljenje slike QR koda (Web Share API) sa fallback-om za desktop
 async function podeliQR(url, nazivFajla, tekstPoruke) {
   try {
     const response = await fetch(url);
@@ -116,18 +114,15 @@ function ucitajPrimaoca() {
 
     if (typeof podaci.userName === "string") {
       stanje.userName = podaci.userName;
-      if (inputUserName) inputUserName.value = podaci.userName;
+      inputUserName.value = podaci.userName;
     }
 
     if (typeof podaci.userBank === "string") {
       stanje.userBank = podaci.userBank;
-      if (inputUserBank) {
-        inputUserBank.value = podaci.userBank;
-        azurirajValidacijuRacuna();
-      }
+      inputUserBank.value = podaci.userBank;
+      azurirajValidacijuRacuna();
     }
 
-    sinhronizujBrzaPoljaIzStanja();
     proveriGlavniQRUslov();
   } catch (err) {
     console.warn("Nije moguće učitati podatke iz localStorage-a:", err);
@@ -135,15 +130,6 @@ function ucitajPrimaoca() {
 }
 
 // --- DOM ELEMENTI ---
-const glavniPodelaKontejner = document.getElementById("glavniPodelaKontejner");
-const btnBrzoKreiranje = document.getElementById("btnBrzoKreiranje");
-const brzoKreiranjePanel = document.getElementById("brzoKreiranjePanel");
-const btnNazadNaPodelu = document.getElementById("btnNazadNaPodelu");
-const brzoPrimalac = document.getElementById("brzoPrimalac");
-const brzoRacun = document.getElementById("brzoRacun");
-const brzoIznos = document.getElementById("brzoIznos");
-const btnGenerisiBrziQR = document.getElementById("btnGenerisiBrziQR");
-
 const inputUserName = document.getElementById("userName");
 const inputUserBank = document.getElementById("userBank");
 const validAccountBanner = document.getElementById("validAccountBanner");
@@ -168,95 +154,42 @@ const btnGenerisiQR = document.getElementById("btnGenerisiQR");
 const qrRezultatiContainer = document.getElementById("qrRezultatiContainer");
 
 // --- EVENT LISTENERS ---
-if (inputUserName) {
-  inputUserName.addEventListener("input", (e) => {
-    stanje.userName = e.target.value;
-    if (brzoPrimalac) brzoPrimalac.value = e.target.value;
-    proveriGlavniQRUslov();
-    proveriBrziQRUslov();
-    sacuvajPrimaoca();
-  });
-}
+inputUserName.addEventListener("input", (e) => {
+  stanje.userName = e.target.value;
+  proveriGlavniQRUslov();
+  sacuvajPrimaoca();
+});
 
-if (inputUserBank) {
-  inputUserBank.addEventListener("input", (e) => {
-    stanje.userBank = e.target.value;
-    if (brzoRacun) brzoRacun.value = e.target.value;
-    azurirajValidacijuRacuna();
-    proveriGlavniQRUslov();
-    proveriBrziQRUslov();
-    sacuvajPrimaoca();
-  });
-}
+inputUserBank.addEventListener("input", (e) => {
+  stanje.userBank = e.target.value;
+  azurirajValidacijuRacuna();
+  proveriGlavniQRUslov();
+  sacuvajPrimaoca();
+});
 
-if (btnBrzoKreiranje) {
-  btnBrzoKreiranje.addEventListener("click", otvoriBrzoKreiranje);
-}
+inputVRacun.addEventListener("input", (e) => {
+  stanje.vRacun = parseFloat(e.target.value) || 0;
+  osveziProracune();
+});
 
-if (btnNazadNaPodelu) {
-  btnNazadNaPodelu.addEventListener("click", zatvoriBrzoKreiranje);
-}
+inputVDostava.addEventListener("input", (e) => {
+  stanje.vDostava = parseFloat(e.target.value) || 0;
+  osveziProracune();
+});
 
-if (brzoPrimalac) {
-  brzoPrimalac.addEventListener("input", (e) => {
-    stanje.userName = e.target.value;
-    if (inputUserName) inputUserName.value = e.target.value;
-    sacuvajPrimaoca();
-    proveriBrziQRUslov();
-  });
-}
-
-if (brzoRacun) {
-  brzoRacun.addEventListener("input", (e) => {
-    stanje.userBank = e.target.value;
-    if (inputUserBank) {
-      inputUserBank.value = e.target.value;
-      azurirajValidacijuRacuna();
-    }
-    sacuvajPrimaoca();
-    proveriBrziQRUslov();
-  });
-}
-
-if (brzoIznos) {
-  brzoIznos.addEventListener("input", () => {
-    proveriBrziQRUslov();
-  });
-}
-
-if (btnGenerisiBrziQR) {
-  btnGenerisiBrziQR.addEventListener("click", generisiBrziQR);
-}
-
-if (inputVRacun) {
-  inputVRacun.addEventListener("input", (e) => {
-    stanje.vRacun = parseFloat(e.target.value) || 0;
-    osveziProracune();
-  });
-}
-
-if (inputVDostava) {
-  inputVDostava.addEventListener("input", (e) => {
-    stanje.vDostava = parseFloat(e.target.value) || 0;
-    osveziProracune();
-  });
-}
-
-if (btnNoviIznos) {
-  btnNoviIznos.addEventListener("click", () => {
-    stanje.vRacun = 0;
-    stanje.vDostava = 0;
-    stanje.brojLjudi = 2;
-    stanje.clanoviUcesnici = [];
-    stanje.rucniIznosi = {};
-    if (inputVRacun) inputVRacun.value = "";
-    if (inputVDostava) inputVDostava.value = "";
-    if (brojLjudiInput) brojLjudiInput.value = "2";
-    if (novoImeInput) novoImeInput.value = "";
-    qrRezultatiContainer.innerHTML = "";
-    osveziProracune();
-  });
-}
+btnNoviIznos.addEventListener("click", () => {
+  stanje.vRacun = 0;
+  stanje.vDostava = 0;
+  stanje.brojLjudi = 2;
+  stanje.clanoviUcesnici = [];
+  stanje.rucniIznosi = {};
+  inputVRacun.value = "";
+  inputVDostava.value = "";
+  brojLjudiInput.value = "2";
+  novoImeInput.value = "";
+  qrRezultatiContainer.innerHTML = "";
+  osveziProracune();
+});
 
 pillBtns.forEach(btn => {
   btn.addEventListener("click", (e) => {
@@ -264,159 +197,48 @@ pillBtns.forEach(btn => {
     e.target.classList.add("active");
     stanje.metoda = e.target.getAttribute("data-method");
     if (stanje.metoda === "Ravnopravno") {
-      if (panelRavnopravno) panelRavnopravno.style.display = "block";
-      if (panelRucni) panelRucni.style.display = "none";
+      panelRavnopravno.style.display = "block";
+      panelRucni.style.display = "none";
     } else {
-      if (panelRavnopravno) panelRavnopravno.style.display = "none";
-      if (panelRucni) panelRucni.style.display = "block";
+      panelRavnopravno.style.display = "none";
+      panelRucni.style.display = "block";
     }
     osveziProracune();
   });
 });
 
-if (brojLjudiInput) {
-  brojLjudiInput.addEventListener("input", (e) => {
-    stanje.brojLjudi = parseInt(e.target.value) || 1;
-    osveziProracune();
-  });
-}
+brojLjudiInput.addEventListener("input", (e) => {
+  stanje.brojLjudi = parseInt(e.target.value) || 1;
+  osveziProracune();
+});
 
-if (novoImeInput) {
-  novoImeInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const ime = novoImeInput.value.trim();
-      if (ime && !stanje.clanoviUcesnici.includes(ime)) {
-        stanje.clanoviUcesnici.push(ime);
-        stanje.rucniIznosi[ime] = 0;
-        novoImeInput.value = "";
-        renderujRucneUcesnike();
-        osveziProracune();
-      }
-    }
-  });
-}
-
-if (btnObrisiListu) {
-  btnObrisiListu.addEventListener("click", () => {
-    stanje.clanoviUcesnici = [];
-    stanje.rucniIznosi = {};
-    renderujRucneUcesnike();
-    osveziProracune();
-  });
-}
-
-if (btnGenerisiQR) {
-  btnGenerisiQR.addEventListener("click", () => {
-    generisiQRKodove();
-  });
-}
-
-// --- LOGIKA I PRIKAZ ---
-function kreirajQRKarticu({ naslov, iznos, ipsData, nazivFajla, tekstPoruke }) {
-  const izFmt = Number(iznos).toFixed(2).replace('.', ',');
-  const kompletanIps = ipsData.replace("__IZNOS__", izFmt);
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(kompletanIps)}`;
-
-  const card = document.createElement("div");
-  card.className = "qr-card";
-
-  const h4 = document.createElement("h4");
-  h4.textContent = naslov;
-  card.appendChild(h4);
-
-  const qrWrapper = document.createElement("div");
-  qrWrapper.className = "qr-image-wrapper";
-
-  const qrBox = document.createElement("div");
-  qrBox.className = "qr-image-box";
-
-  const img = document.createElement("img");
-  img.src = qrUrl;
-  img.alt = "IPS QR Kod";
-
-  qrBox.appendChild(img);
-  qrWrapper.appendChild(qrBox);
-  card.appendChild(qrWrapper);
-
-  const downloadBtn = document.createElement("button");
-  downloadBtn.className = "qr-download-btn";
-  downloadBtn.innerHTML = "💾 Sačuvaj QR";
-  downloadBtn.addEventListener("click", () => {
-    preuzmiQR(qrUrl, nazivFajla);
-  });
-  card.appendChild(downloadBtn);
-
-  const shareBtn = document.createElement("button");
-  shareBtn.className = "qr-download-btn";
-  shareBtn.style.marginLeft = "8px";
-  shareBtn.innerHTML = "📤 Podeli QR";
-  shareBtn.addEventListener("click", () => {
-    podeliQR(qrUrl, nazivFajla, tekstPoruke);
-  });
-  card.appendChild(shareBtn);
-
-  qrRezultatiContainer.appendChild(card);
-}
-
-function sinhronizujBrzaPoljaIzStanja() {
-  if (brzoPrimalac) brzoPrimalac.value = stanje.userName || "";
-  if (brzoRacun) brzoRacun.value = stanje.userBank || "";
-  proveriBrziQRUslov();
-}
-
-function proveriBrziQRUslov() {
-  if (!btnGenerisiBrziQR) return;
-  const imaPrimaoca = (stanje.userName || "").trim().length > 0;
-  const imaRacun = (stanje.userBank || "").trim().length > 0;
-  const iznosVal = parseFloat(brzoIznos?.value) || 0;
-
-  if (imaPrimaoca && imaRacun && iznosVal > 0) {
-    btnGenerisiBrziQR.style.display = "block";
-  } else {
-    btnGenerisiBrziQR.style.display = "none";
-    if (brzoKreiranjePanel && brzoKreiranjePanel.style.display !== "none") {
-      qrRezultatiContainer.innerHTML = "";
+novoImeInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const ime = novoImeInput.value.trim();
+    if (ime && !stanje.clanoviUcesnici.includes(ime)) {
+      stanje.clanoviUcesnici.push(ime);
+      stanje.rucniIznosi[ime] = 0;
+      novoImeInput.value = "";
+      renderujRucneUcesnike();
+      osveziProracune();
     }
   }
-}
+});
 
-function otvoriBrzoKreiranje() {
-  if (glavniPodelaKontejner) glavniPodelaKontejner.style.display = "none";
-  if (brzoKreiranjePanel) brzoKreiranjePanel.style.display = "block";
-  if (brzoIznos) brzoIznos.value = "";
-  qrRezultatiContainer.innerHTML = "";
-  sinhronizujBrzaPoljaIzStanja();
-}
-
-function zatvoriBrzoKreiranje() {
-  if (brzoKreiranjePanel) brzoKreiranjePanel.style.display = "none";
-  if (glavniPodelaKontejner) glavniPodelaKontejner.style.display = "block";
-  qrRezultatiContainer.innerHTML = "";
+btnObrisiListu.addEventListener("click", () => {
+  stanje.clanoviUcesnici = [];
+  stanje.rucniIznosi = {};
+  renderujRucneUcesnike();
   osveziProracune();
-}
+});
 
-function generisiBrziQR() {
-  const iznosVal = Math.round(parseFloat(brzoIznos?.value) || 0);
-  const cRacun = ocistiRacun(stanje.userBank);
-  const racunZaPrikaz = formatirajZaPrikaz(cRacun);
-  const imePrimaoca = ukloniKvacice(stanje.userName.trim());
+btnGenerisiQR.addEventListener("click", () => {
+  generisiQRKodove();
+});
 
-  if (!imePrimaoca || !cRacun || iznosVal <= 0) return;
-
-  qrRezultatiContainer.innerHTML = "";
-
-  kreirajQRKarticu({
-    naslov: `Iznos: ${formatirajBrojSaTackom(iznosVal)} RSD`,
-    iznos: iznosVal,
-    ipsData: "K:PR|V:01|C:1|R:" + cRacun + "|N:" + imePrimaoca + "|I:RSD__IZNOS__|SF:289|S:uplata",
-    nazivFajla: `ips-qr-${iznosVal}rsd.png`,
-    tekstPoruke: `Iznos za uplatu: ${formatirajBrojSaTackom(iznosVal)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`
-  });
-}
-
+// --- LOGIKA I PRIKAZ ---
 function azurirajValidacijuRacuna() {
-  if (!validAccountBanner || !validAccountDisplay) return;
   const raw = stanje.userBank.trim();
   if (!raw) {
     validAccountBanner.style.display = "none";
@@ -431,9 +253,7 @@ function azurirajValidacijuRacuna() {
 
 function osveziProracune() {
   const sumaUkupno = stanje.vRacun + stanje.vDostava;
-  if (sumaUkupnoDisplay) {
-    sumaUkupnoDisplay.textContent = formatirajBrojSaTackom(sumaUkupno) + " RSD";
-  }
+  sumaUkupnoDisplay.textContent = formatirajBrojSaTackom(sumaUkupno) + " RSD";
 
   let validnaPodelaFlag = false;
 
@@ -441,24 +261,20 @@ function osveziProracune() {
     if (stanje.brojLjudi > 1 && sumaUkupno > 0) {
       const poOsobi = sumaUkupno / stanje.brojLjudi;
       const poOsobiZaokruzeno = Math.round(poOsobi);
-      if (poOsobiDisplay) {
-        poOsobiDisplay.textContent = formatirajBrojSaTackom(poOsobiZaokruzeno) + " RSD";
-      }
-      if (infoRavnopravno) infoRavnopravno.style.display = "block";
+      poOsobiDisplay.textContent = formatirajBrojSaTackom(poOsobiZaokruzeno) + " RSD";
+      infoRavnopravno.style.display = "block";
       validnaPodelaFlag = true;
     } else {
-      if (infoRavnopravno) infoRavnopravno.style.display = "none";
+      infoRavnopravno.style.display = "none";
       validnaPodelaFlag = false;
     }
   } else {
     if (stanje.clanoviUcesnici.length > 0) {
       const brUcesnika = stanje.clanoviUcesnici.length;
       const fiksnaDostava = stanje.vDostava / brUcesnika;
-      if (dostavaPoOsobiDisplay) {
-        dostavaPoOsobiDisplay.textContent = formatirajBrojSaTackom(Math.round(fiksnaDostava)) + " RSD";
-      }
-      if (dostavaInfoBox) dostavaInfoBox.style.display = "block";
-      if (btnObrisiListu) btnObrisiListu.style.display = "block";
+      dostavaPoOsobiDisplay.textContent = formatirajBrojSaTackom(Math.round(fiksnaDostava)) + " RSD";
+      dostavaInfoBox.style.display = "block";
+      btnObrisiListu.style.display = "block";
 
       let trenutnaSuma = 0;
       stanje.clanoviUcesnici.forEach(o => {
@@ -467,43 +283,32 @@ function osveziProracune() {
 
       const ostatak = sumaUkupno - trenutnaSuma;
       if (Math.abs(ostatak) < 0.01 && sumaUkupno > 0) {
-        if (statusRazlikeContainer) {
-          statusRazlikeContainer.innerHTML = `<div class="info-box">Izbori su potpuno izbalansirani!</div>`;
-        }
+        statusRazlikeContainer.innerHTML = `<div class="info-box">Izbori su potpuno izbalansirani!</div>`;
         validnaPodelaFlag = true;
       } else if (ostatak > 0) {
-        if (statusRazlikeContainer) {
-          statusRazlikeContainer.innerHTML = `<div class="warning-box">Preostalo: <strong>${formatirajBrojSaTackom(ostatak)} RSD</strong></div>`;
-        }
+        statusRazlikeContainer.innerHTML = `<div class="warning-box">Preostalo: <strong>${formatirajBrojSaTackom(ostatak)} RSD</strong></div>`;
         validnaPodelaFlag = false;
       } else {
-        if (statusRazlikeContainer) {
-          statusRazlikeContainer.innerHTML = `<div class="error-box">Višak: <strong>${formatirajBrojSaTackom(Math.abs(ostatak))} RSD</strong></div>`;
-        }
+        statusRazlikeContainer.innerHTML = `<div class="error-box">Višak: <strong>${formatirajBrojSaTackom(Math.abs(ostatak))} RSD</strong></div>`;
         validnaPodelaFlag = false;
       }
     } else {
-      if (dostavaInfoBox) dostavaInfoBox.style.display = "none";
-      if (btnObrisiListu) btnObrisiListu.style.display = "none";
-      if (statusRazlikeContainer) statusRazlikeContainer.innerHTML = "";
+      dostavaInfoBox.style.display = "none";
+      btnObrisiListu.style.display = "none";
+      statusRazlikeContainer.innerHTML = "";
       validnaPodelaFlag = false;
     }
   }
 
-  if (btnGenerisiQR) {
-    if (validnaPodelaFlag && sumaUkupno > 0 && stanje.userName.trim() && stanje.userBank.trim()) {
-      btnGenerisiQR.style.display = "block";
-    } else {
-      btnGenerisiQR.style.display = "none";
-      if (!brzoKreiranjePanel || brzoKreiranjePanel.style.display === "none") {
-        qrRezultatiContainer.innerHTML = "";
-      }
-    }
+  if (validnaPodelaFlag && sumaUkupno > 0 && stanje.userName.trim() && stanje.userBank.trim()) {
+    btnGenerisiQR.style.display = "block";
+  } else {
+    btnGenerisiQR.style.display = "none";
+    qrRezultatiContainer.innerHTML = "";
   }
 }
 
 function renderujRucneUcesnike() {
-  if (!listaUcesnikaContainer) return;
   listaUcesnikaContainer.innerHTML = "";
   stanje.clanoviUcesnici.forEach(o => {
     const row = document.createElement("div");
@@ -560,24 +365,100 @@ function generisiQRKodove() {
 
   if (stanje.metoda === "Ravnopravno") {
     const poOsobi = Math.round(sumaUkupno / stanje.brojLjudi);
-    kreirajQRKarticu({
-      naslov: `Iznos: ${formatirajBrojSaTackom(poOsobi)} RSD`,
-      iznos: poOsobi,
-      ipsData: "K:PR|V:01|C:1|R:" + cRacun + "|N:" + imePrimaoca + "|I:RSD__IZNOS__|SF:289|S:podela",
-      nazivFajla: `ips-qr-zajednicki-${poOsobi}rsd.png`,
-      tekstPoruke: `Tvoj deo iznosi ${formatirajBrojSaTackom(poOsobi)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`
+    const poOsobiFmt = poOsobi.toFixed(2).replace('.', ',');
+    const ipsData = "K:PR|V:01|C:1|R:" + cRacun + "|N:" + imePrimaoca + "|I:RSD" + poOsobiFmt + "|SF:289|S:podela";
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
+    const nazivFajla = `ips-qr-zajednicki-${poOsobi}rsd.png`;
+    const tekstPoruke = `Tvoj deo iznosi ${formatirajBrojSaTackom(poOsobi)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
+
+    const card = document.createElement("div");
+    card.className = "qr-card";
+
+    const h4 = document.createElement("h4");
+    h4.textContent = `Iznos: ${formatirajBrojSaTackom(poOsobi)} RSD`;
+    card.appendChild(h4);
+
+    const qrWrapper = document.createElement("div");
+    qrWrapper.className = "qr-image-wrapper";
+
+    const qrBox = document.createElement("div");
+    qrBox.className = "qr-image-box";
+
+    const img = document.createElement("img");
+    img.src = qrUrl;
+    img.alt = "IPS QR Kod";
+
+    qrBox.appendChild(img);
+    qrWrapper.appendChild(qrBox);
+    card.appendChild(qrWrapper);
+
+    const downloadBtn = document.createElement("button");
+    downloadBtn.className = "qr-download-btn";
+    downloadBtn.innerHTML = "💾 Sačuvaj QR";
+    downloadBtn.addEventListener("click", () => {
+      preuzmiQR(qrUrl, nazivFajla);
     });
+    card.appendChild(downloadBtn);
+
+    const shareBtn = document.createElement("button");
+    shareBtn.className = "qr-download-btn";
+    shareBtn.style.marginLeft = "8px";
+    shareBtn.innerHTML = "📤 Podeli QR";
+    shareBtn.addEventListener("click", () => {
+      podeliQR(qrUrl, nazivFajla, tekstPoruke);
+    });
+    card.appendChild(shareBtn);
+
+    qrRezultatiContainer.appendChild(card);
   } else {
     for (const [ime, dug] of Object.entries(stanje.rucniIznosi)) {
       if (dug > 0) {
+        const dugFmt = dug.toFixed(2).replace('.', ',');
         const cistIme = ukloniKvacice(ime);
-        kreirajQRKarticu({
-          naslov: `${ime} - ${formatirajBrojSaTackom(dug)} RSD`,
-          iznos: dug,
-          ipsData: "K:PR|V:01|C:1|R:" + cRacun + "|N:" + imePrimaoca + "|I:RSD__IZNOS__|SF:289|S:podela-" + cistIme,
-          nazivFajla: `ips-qr-${cistIme.toLowerCase()}-${dug}rsd.png`,
-          tekstPoruke: `Ćao ${ime}, tvoj deo iznosi ${formatirajBrojSaTackom(dug)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`
+        const ipsData = "K:PR|V:01|C:1|R:" + cRacun + "|N:" + imePrimaoca + "|I:RSD" + dugFmt + "|SF:289|S:podela-" + cistIme;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
+        const nazivFajla = `ips-qr-${cistIme.toLowerCase()}-${dug}rsd.png`;
+        const tekstPoruke = `Ćao ${ime}, tvoj deo iznosi ${formatirajBrojSaTackom(dug)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
+
+        const card = document.createElement("div");
+        card.className = "qr-card";
+
+        const h4 = document.createElement("h4");
+        h4.textContent = `${ime} - ${formatirajBrojSaTackom(dug)} RSD`;
+        card.appendChild(h4);
+
+        const qrWrapper = document.createElement("div");
+        qrWrapper.className = "qr-image-wrapper";
+
+        const qrBox = document.createElement("div");
+        qrBox.className = "qr-image-box";
+
+        const img = document.createElement("img");
+        img.src = qrUrl;
+        img.alt = "IPS QR Kod";
+
+        qrBox.appendChild(img);
+        qrWrapper.appendChild(qrBox);
+        card.appendChild(qrWrapper);
+
+        const downloadBtn = document.createElement("button");
+        downloadBtn.className = "qr-download-btn";
+        downloadBtn.innerHTML = "💾 Sačuvaj QR";
+        downloadBtn.addEventListener("click", () => {
+          preuzmiQR(qrUrl, nazivFajla);
         });
+        card.appendChild(downloadBtn);
+
+        const shareBtn = document.createElement("button");
+        shareBtn.className = "qr-download-btn";
+        shareBtn.style.marginLeft = "8px";
+        shareBtn.innerHTML = "📤 Podeli QR";
+        shareBtn.addEventListener("click", () => {
+          podeliQR(qrUrl, nazivFajla, tekstPoruke);
+        });
+        card.appendChild(shareBtn);
+
+        qrRezultatiContainer.appendChild(card);
       }
     }
   }
