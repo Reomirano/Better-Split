@@ -1,131 +1,131 @@
 <!DOCTYPE html>
 <html lang="sr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Podela troškova</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podela troškova</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-container">
-        <!-- GLAVNI PANEL -->
-        <header>
-            <h1>💰 Podela troškova</h1>
-        </header>
+  <div class="app-container">
+    <!-- GLAVNI PANEL -->
+    <header class="header-row">
+      <h1>💰 Podela troškova</h1>
+      <button type="button" id="btnBrzoKreiranje" class="btn-brzo-kreiranje">⚡ Brzo</button>
+    </header>
 
-        <!-- EKSPANDER: Kako ovo radi? -->
-        <details class="expander">
-            <summary>📖 Kako ovo radi?</summary>
-            <div class="expander-content">
-                <ol>
-                    <li><strong>Unesi podatke primaoca:</strong> Upiši svoje ime i broj računa direktno u polja ispod. Tvoji podaci će biti lokalno sačuvani za svako naredno korišćenje i uvek ih možeš izmeniti.</li>
-                    <li><strong>Unesi iznose:</strong> Upiši vrednost sa računa i cenu dostave ili bakšiša.</li>
-                    <li><strong>Odaberi metodu:</strong>
-                        <ul>
-                            <li><strong>Ravnopravno:</strong> Unesi broj ljudi i dobijaš univerzalni QR kod.</li>
-                            <li><strong>Ručni unos:</strong> Dodaš imena učesnika i uneseš pojedinačnu vrednost.</li>
-                        </ul>
-                    </li>
-                    <li><strong>Skeniranje:</strong> Svako otvori mBanking, odabere 'IPS' i očita kod sa ekrana (univerzalni ili lični).</li>
-                </ol>
+    <!-- REŽIM 1: STANDARDNA PODELA TROŠKOVA -->
+    <div id="glavniPodelaKontejner">
+      <!-- EKSPANDER: Kako ovo radi? -->
+      <details class="expander">
+        <summary>📖 Kako ovo radi?</summary>
+        <div class="expander-content">
+          <ol>
+            <li><strong>Unesi podatke primaoca:</strong> Upiši svoje ime i broj računa direktno u polja ispod. Tvoji podaci će biti lokalno sačuvani za svako naredno korišćenje i uvek ih možeš izmeniti.</li>
+            <li><strong>Unesi iznose:</strong> Upiši vrednost sa računa i cenu dostave ili bakšiša.</li>
+            <li><strong>Odaberi metodu:</strong>
+              <ul>
+                <li><strong>Ravnopravno:</strong> Unesi broj ljudi i dobijaš univerzalni QR kod.</li>
+                <li><strong>Ručni unos:</strong> Dodaš imena učesnika i uneseš pojedinačnu vrednost.</li>
+              </ul>
+            </li>
+            <li><strong>Skeniranje:</strong> Svako otvori mBanking, odabere 'IPS' i očita kod sa ekrana (univerzalni ili lični).</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- SEKCIJA: Podaci o primaocu -->
+      <section class="card">
+        <h2>💳 Podaci o primaocu</h2>
+        <div class="form-group">
+          <label for="inputUserName">Primalac:</label>
+          <input type="text" id="inputUserName" placeholder="Ime i prezime primaoca">
+        </div>
+        <div class="form-group">
+          <label for="inputUserBank">Broj računa primaoca:</label>
+          <input type="text" id="inputUserBank" placeholder="npr. 115-0381621759195-19">
+        </div>
+        <div id="validacijaRacuna" class="validation-msg"></div>
+      </section>
+
+      <!-- SEKCIJA: Podaci o trošku -->
+      <section class="card">
+        <h2>🧾 Podaci o trošku</h2>
+        <div class="form-group">
+          <label for="inputRacun">Iznos sa računa (RSD):</label>
+          <input type="number" id="inputRacun" min="0" step="any" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label for="inputDostava">Dostava / bakšiš (RSD):</label>
+          <input type="number" id="inputDostava" min="0" step="any" placeholder="0">
+        </div>
+      </section>
+
+      <!-- SEKCIJA: Način podele -->
+      <section class="card">
+        <h2>⚖️ Način podele</h2>
+        <div class="method-toggle">
+          <button type="button" id="btnRavnopravno" class="method-btn active">Ravnopravno</button>
+          <button type="button" id="btnRucno" class="method-btn">Ručni unos</button>
+        </div>
+
+        <div id="ravnopravnoPanel">
+          <div class="form-group">
+            <label for="inputBrojLjudi">Broj ljudi:</label>
+            <input type="number" id="inputBrojLjudi" min="1" step="1" value="2">
+          </div>
+        </div>
+
+        <div id="rucnoPanel" style="display: none;">
+          <div class="form-group">
+            <label for="inputImeUcesnika">Ime učesnika:</label>
+            <div class="inline-group">
+              <input type="text" id="inputImeUcesnika" placeholder="npr. Marko">
+              <button type="button" id="btnDodajUcesnika" class="btn-secondary">Dodaj</button>
             </div>
-        </details>
+          </div>
+          <div id="listaUcesnika"></div>
+        </div>
 
-        <!-- SEKCIJA: Podaci o primaocu -->
-        <section class="card">
-            <h2>💳 Podaci o primaocu</h2>
-            <div class="grid-2">
-                <div class="input-group">
-                    <label for="userName">Primalac:</label>
-                    <input type="text" id="userName" placeholder="Ime i prezime">
-                </div>
-                <div class="input-group">
-                    <label for="userBank">Broj računa primaoca:</label>
-                    <input type="text" id="userBank" placeholder="npr. 160-12345678999-12">
-                </div>
-            </div>
-            <div id="validAccountBanner" class="valid-banner" style="display: none;">
-                Validan račun: <strong id="validAccountDisplay"></strong>
-            </div>
-        </section>
+        <div id="pregledIznosa" class="summary-box"></div>
 
-        <hr class="divider">
-
-        <!-- SEKCIJA: Podaci o trošku -->
-        <section class="card">
-            <h2>🧾 Podaci o trošku</h2>
-            <div class="grid-2">
-                <div class="input-group">
-                    <label for="vRacun">Iznos sa računa (RSD):</label>
-                    <input type="text" inputmode="numeric" id="vRacun" placeholder="0">
-                </div>
-                <div class="input-group">
-                    <label for="vDostava">Dostava (RSD):</label>
-                    <input type="text" inputmode="numeric" id="vDostava" placeholder="0">
-                </div>
-            </div>
-            <button id="btnNoviIznos" class="btn secondary-btn">🔄 Novi iznos</button>
-            
-            <div class="metric-box">
-                <span class="metric-label">Ukupno</span>
-                <span id="sumaUkupnoDisplay" class="metric-value">0 RSD</span>
-            </div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- METODA PODELE -->
-        <section>
-            <p class="section-title">Metoda podele:</p>
-            <div class="pills-container">
-                <button class="pill-btn active" data-method="Ravnopravno">Ravnopravno</button>
-                <button class="pill-btn" data-method="Rucni">Ručni unos</button>
-            </div>
-
-            <!-- RAVNOPRAVNO PANEL -->
-            <div id="panelRavnopravno" class="card split-panel">
-                <div class="input-group">
-                    <label for="brojLjudi">Ukupan broj osoba:</label>
-                    <input type="text" inputmode="numeric" id="brojLjudi" value="2">
-                </div>
-                <div id="infoRavnopravno" class="info-box" style="display: none;">
-                    Po osobi: <strong id="poOsobiDisplay">0 RSD</strong>
-                </div>
-            </div>
-
-            <!-- RUČNI UNOS PANEL -->
-            <div id="panelRucni" class="card split-panel" style="display: none;">
-                <div class="input-group">
-                    <label for="novoImeInput">Dodaj učesnika na listu (potvrdi na Enter):</label>
-                    <input type="text" id="novoImeInput" placeholder="Ime učesnika...">
-                </div>
-
-                <div id="dostavaInfoBox" class="info-box" style="display: none; margin-bottom: 20px;">
-                    Učešće u dostavi po osobi: <strong id="dostavaPoOsobiDisplay">0 RSD</strong>
-                </div>
-
-                <div id="listaUcesnikaContainer"></div>
-
-                <div id="statusRazlikeContainer" style="margin-top: 15px;"></div>
-
-                <button id="btnObrisiListu" class="btn danger-btn" style="margin-top: 15px; display: none;">Obriši celu listu</button>
-            </div>
-        </section>
-
-        <!-- QR SEKCIJA -->
-        <hr class="divider">
-        <button id="btnGenerisiQR" class="btn primary-btn" style="display: none;">⚡ GENERIŠI QR KODOVE</button>
-
-        <div id="qrRezultatiContainer" style="margin-top: 20px;"></div>
-
-        <!-- FOOTER / DISCLAIMER -->
-        <hr class="divider">
-        <footer>
-            <p class="caption"><strong>Napomena:</strong> Aplikacija je namenjena isključivo za plaćanja u okviru <strong>IPS sistema Narodne banke Srbije</strong>. Pre potvrde plaćanja, obavezno <strong>proverite ispravnost podataka</strong>. Autor ne snosi odgovornost za pogrešne uplate.</p>
-            <p class="caption" style="margin-top: 8px;"><strong>Disclaimer:</strong> This app is designed solely for <strong>Serbian IPS payments</strong>. Please verify all details before confirming. The author is not responsible for any incorrect payments.</p>
-        </footer>
+        <button type="button" id="btnGenerisiQR" class="btn-primary" style="display: none;">
+          Generiši QR kodove
+        </button>
+      </section>
     </div>
 
-    <script src="app.js"></script>
+    <!-- REŽIM 2: BRZO KREIRANJE (samo 3 polja + dugme za QR kod) -->
+    <section id="brzoKreiranjePanel" class="card" style="display: none;">
+      <div class="brzo-header">
+        <h2>⚡ Brzo kreiranje</h2>
+        <button type="button" id="btnNazadNaPodelu" class="btn-nazad">← Podela</button>
+      </div>
+
+      <div class="form-group">
+        <label for="brzoPrimalac">Primalac:</label>
+        <input type="text" id="brzoPrimalac" placeholder="Ime i prezime primaoca">
+      </div>
+
+      <div class="form-group">
+        <label for="brzoRacun">Broj računa primaoca:</label>
+        <input type="text" id="brzoRacun" placeholder="npr. 115-0381621759195-19">
+      </div>
+
+      <div class="form-group">
+        <label for="brzoIznos">Iznos (RSD):</label>
+        <input type="number" id="brzoIznos" min="1" step="any" placeholder="npr. 1000">
+      </div>
+
+      <button type="button" id="btnGenerisiBrziQR" class="btn-primary" style="display: none;">
+        Generiši QR kod
+      </button>
+    </section>
+
+    <!-- REZULTATI: QR KODOVI -->
+    <div id="qrRezultatiContainer"></div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
