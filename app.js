@@ -100,6 +100,44 @@ let stanje = {
     rucniIznosi: {}
 };
 
+const KLJUC_PRIMAOC = "betterSplit_primalac_v1";
+
+function sacuvajPrimaoca() {
+  try {
+    const podaci = {
+      userName: stanje.userName || "",
+      userBank: stanje.userBank || ""
+    };
+    localStorage.setItem(KLJUC_PRIMAOC, JSON.stringify(podaci));
+  } catch (err) {
+    console.warn("Nije moguće sačuvati podatke u localStorage:", err);
+  }
+}
+
+function ucitajPrimaoca() {
+  try {
+    const sacuvano = localStorage.getItem(KLJUC_PRIMAOC);
+    if (!sacuvano) return;
+
+    const podaci = JSON.parse(sacuvano);
+
+    if (typeof podaci.userName === "string") {
+      stanje.userName = podaci.userName;
+      inputUserName.value = podaci.userName;
+    }
+
+    if (typeof podaci.userBank === "string") {
+      stanje.userBank = podaci.userBank;
+      inputUserBank.value = podaci.userBank;
+      azurirajValidacijuRacuna();
+    }
+
+    proveriGlavniQRUslov();
+  } catch (err) {
+    console.warn("Nije moguće učitati podatke iz localStorage-a:", err);
+  }
+}
+
 // --- DOM ELEMENTI ---
 const inputUserName = document.getElementById("userName");
 const inputUserBank = document.getElementById("userBank");
@@ -131,14 +169,16 @@ const qrRezultatiContainer = document.getElementById("qrRezultatiContainer");
 
 // --- EVENT LISTENERS ---
 inputUserName.addEventListener("input", (e) => {
-    stanje.userName = e.target.value;
-    proveriGlavniQRUslov();
+  stanje.userName = e.target.value;
+  proveriGlavniQRUslov();
+  sacuvajPrimaoca();
 });
 
 inputUserBank.addEventListener("input", (e) => {
-    stanje.userBank = e.target.value;
-    azurirajValidacijuRacuna();
-    proveriGlavniQRUslov();
+  stanje.userBank = e.target.value;
+  azurirajValidacijuRacuna();
+  proveriGlavniQRUslov();
+  sacuvajPrimaoca();
 });
 
 inputVRacun.addEventListener("input", (e) => {
@@ -439,3 +479,4 @@ function generisiQRKodove() {
     }
   }
 }
+ucitajPrimaoca();
