@@ -53,6 +53,41 @@ async function preuzmiQR(url, nazivFajla) {
     }
 }
 
+// Pomoćna funkcija za deljenje slike QR koda (Web Share API) sa fallback-om za desktop
+async function podeliQR(url, nazivFajla, tekstPoruke) {
+  try {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    const fajl = new File([blob], nazivFajla, { type: "image/png" });
+
+    // Provera da li uređaj/pregledač podržava direktno deljenje slika (Viber, WA na telefonu)
+    if (navigator.canShare && navigator.canShare({ files: [fajl] })) {
+      await navigator.share({
+        files: [fajl],
+        title: "IPS QR za uplatu",
+        text: tekstPoruke
+      });
+    } else {
+      // Fallback za desktop ili pregledače bez podrške za deljenje fajlova
+      const opcija = confirm(
+        "Direktno slanje slike QR koda podržano je samo na mobilnim uređajima.\n\n" +
+        "Klikni OK da pošalješ tekstualni podsetnik na WhatsApp (ili Cancel za preuzimanje slike)."
+      );
+      if (opcija) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(tekstPoruke)}`, "_blank");
+      } else {
+        preuzmiQR(url, nazivFajla);
+      }
+    }
+  } catch (err) {
+    // Ignorišemo grešku ako je korisnik sam zatvorio meni za deljenje
+    if (err.name !== "AbortError") {
+      console.error("Greška pri deljenju:", err);
+      alert("Došlo je do greške pri deljenju. Pokušaj sa opcijom 'Sačuvaj QR'.");
+    }
+  }
+}
+
 // --- STANJE APLIKACIJE ---
 let stanje = {
     userName: "",
@@ -295,93 +330,112 @@ function proveriGlavniQRUslov() {
 }
 
 function generisiQRKodove() {
-    qrRezultatiContainer.innerHTML = "";
+  qrRezultatiContainer.innerHTML = "";
+  const sumaUkupno = stanje.vRacun + stanje.vDostava;
+  const cRacun = ocistiRacun(stanje.userBank);
+  const racunZaPrikaz = formatirajZaPrikaz(cRacun);
+  const imePrimaoca = ukloniKvacice(stanje.userName.trim());
 
-    const sumaUkupno = stanje.vRacun + stanje.vDostava;
-    const cRacun = ocistiRacun(stanje.userBank);
-    const imePrimaoca = ukloniKvacice(stanje.userName.trim());
-    
-    if (!imePrimaoca || !cRacun) {
-        alert("⚠️ Popuni podatke o primaocu na vrhu strane!");
-        return;
-    }
-    
-    if (stanje.metoda === "Ravnopravno") {
-        const poOsobi = Math.round(sumaUkupno / stanje.brojLjudi);
-        const izFmt = (poOsobi).toFixed(2).replace('.', ',');
-        const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela`;
+  if (!imePrimaoca || !cRacun) {
+    alert("⚠️ Popuni podatke o primaocu na vrhu strane!");
+    return;
+  }
+
+  if (stanje.metoda === "Ravnopravno") {
+    const poOsobi = Math.round(sumaUkupno / stanje.brojLjudi);
+    const izFmt = (poOsobi).toFixed(2).replace('.', ',');
+    const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela`;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
+    const nazivFajla = `ips-qr-zajednicki-${poOsobi}rsd.png`;
+    const tekstPoruke = `Tvoj deo iznosi ${formatirajBrojSaTackom(poOsobi)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
+
+    const card = document.createElement("div");
+    card.className = "qr-card";
+
+    const h4 = document.createElement("h4");
+    h4.textContent = `Iznos: ${formatirajBrojSaTackom(poOsobi)} RSD`;
+    card.appendChild(h4);
+
+    const qrWrapper = document.createElement("div");
+    qrWrapper.className = "qr-image-wrapper";
+    const qrBox = document.createElement("div");
+    qrBox.className = "qr-image-box";
+    const img = document.createElement("img");
+    img.src = qrUrl;
+    img.alt = "IPS QR Kod";
+    qrBox.appendChild(img);
+    qrWrapper.appendChild(qrBox);
+    card.appendChild(qrWrapper);
+
+    // Dugme za preuzimanje 💾
+    const downloadBtn = document.createElement("button");
+    downloadBtn.className = "qr-download-btn";
+    downloadBtn.innerHTML = "💾 Sačuvaj QR";
+    downloadBtn.addEventListener("click", () => {
+      preuzmiQR(qrUrl, nazivFajla);
+    });
+    card.appendChild(downloadBtn);
+
+    // Novo dugme za deljenje 📤
+    const shareBtn = document.createElement("button");
+    shareBtn.className = "qr-download-btn";
+    shareBtn.style.marginLeft = "8px";
+    shareBtn.innerHTML = "📤 Podeli QR";
+    shareBtn.addEventListener("click", () => {
+      podeliQR(qrUrl, nazivFajla, tekstPoruke);
+    });
+    card.appendChild(shareBtn);
+
+    qrRezultatiContainer.appendChild(card);
+  } else {
+    for (const [ime, dug] of Object.entries(stanje.rucniIznosi)) {
+      if (dug > 0) {
+        const izFmt = (dug).toFixed(2).replace('.', ',');
+        const cistIme = ukloniKvacice(ime);
+        const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela-${cistIme}`;
         const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
-        
+        const nazivFajla = `ips-qr-${cistIme.toLowerCase()}-${dug}rsd.png`;
+        const tekstPoruke = `Ćao ${ime}, tvoj deo iznosi ${formatirajBrojSaTackom(dug)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
+
         const card = document.createElement("div");
         card.className = "qr-card";
-        
+
         const h4 = document.createElement("h4");
-        h4.textContent = `Iznos: ${formatirajBrojSaTackom(poOsobi)} RSD`;
+        h4.textContent = `${ime} - ${formatirajBrojSaTackom(dug)} RSD`;
         card.appendChild(h4);
-        
+
         const qrWrapper = document.createElement("div");
         qrWrapper.className = "qr-image-wrapper";
         const qrBox = document.createElement("div");
         qrBox.className = "qr-image-box";
-        
         const img = document.createElement("img");
         img.src = qrUrl;
         img.alt = "IPS QR Kod";
-        
         qrBox.appendChild(img);
         qrWrapper.appendChild(qrBox);
         card.appendChild(qrWrapper);
 
-        // Diskretno dugme za preuzimanje sa disketom 💾
+        // Dugme za preuzimanje 💾
         const downloadBtn = document.createElement("button");
         downloadBtn.className = "qr-download-btn";
         downloadBtn.innerHTML = "💾 Sačuvaj QR";
         downloadBtn.addEventListener("click", () => {
-            preuzmiQR(qrUrl, `ips-qr-zajednicki-${poOsobi}rsd.png`);
+          preuzmiQR(qrUrl, nazivFajla);
         });
         card.appendChild(downloadBtn);
 
+        // Novo dugme za deljenje 📤
+        const shareBtn = document.createElement("button");
+        shareBtn.className = "qr-download-btn";
+        shareBtn.style.marginLeft = "8px";
+        shareBtn.innerHTML = "📤 Podeli QR";
+        shareBtn.addEventListener("click", () => {
+          podeliQR(qrUrl, nazivFajla, tekstPoruke);
+        });
+        card.appendChild(shareBtn);
+
         qrRezultatiContainer.appendChild(card);
-        
-    } else {
-        for (const [ime, dug] of Object.entries(stanje.rucniIznosi)) {
-            if (dug > 0) {
-                const izFmt = (dug).toFixed(2).replace('.', ',');
-                const cistIme = ukloniKvacice(ime);
-                const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela-${cistIme}`;
-                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
-                
-                const card = document.createElement("div");
-                card.className = "qr-card";
-                
-                const h4 = document.createElement("h4");
-                h4.textContent = `${ime} - ${formatirajBrojSaTackom(dug)} RSD`;
-                card.appendChild(h4);
-                
-                const qrWrapper = document.createElement("div");
-                qrWrapper.className = "qr-image-wrapper";
-                const qrBox = document.createElement("div");
-                qrBox.className = "qr-image-box";
-                
-                const img = document.createElement("img");
-                img.src = qrUrl;
-                img.alt = "IPS QR Kod";
-                
-                qrBox.appendChild(img);
-                qrWrapper.appendChild(qrBox);
-                card.appendChild(qrWrapper);
-
-                // Diskretno dugme za preuzimanje sa disketom 💾
-                const downloadBtn = document.createElement("button");
-                downloadBtn.className = "qr-download-btn";
-                downloadBtn.innerHTML = "💾 Sačuvaj QR";
-                downloadBtn.addEventListener("click", () => {
-                    preuzmiQR(qrUrl, `ips-qr-${cistIme.toLowerCase()}-${dug}rsd.png`);
-                });
-                card.appendChild(downloadBtn);
-
-                qrRezultatiContainer.appendChild(card);
-            }
-        }
+      }
     }
+  }
 }
