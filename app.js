@@ -295,7 +295,6 @@ function proveriGlavniQRUslov() {
 }
 
 function generisiQRKodove() {
-    alert("Aktivna metoda: " + stanje.metoda);
     qrRezultatiContainer.innerHTML = "";
 
     const sumaUkupno = stanje.vRacun + stanje.vDostava;
