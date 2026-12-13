@@ -310,7 +310,7 @@ function generisiQRKodove() {
     if (stanje.metoda === "Ravnopravno") {
         const poOsobi = Math.round(sumaUkupno / stanje.brojLjudi);
         const izFmt = (poOsobi).toFixed(2).replace('.', ',');
-        const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:Podela racuna`;
+        const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela`;
         const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
         
         const card = document.createElement("div");
@@ -349,7 +349,7 @@ function generisiQRKodove() {
             if (dug > 0) {
                 const izFmt = (dug).toFixed(2).replace('.', ',');
                 const cistIme = ukloniKvacice(ime);
-                const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:Rucak-${cistIme}`;
+                const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela-${cistIme}`;
                 const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
                 
                 const card = document.createElement("div");
