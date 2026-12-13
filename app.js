@@ -53,56 +53,6 @@ async function preuzmiQR(url, nazivFajla) {
     }
 }
 
-
-// --- DELJENJE QR SLIKE (Viber i druge aplikacije) ---
-// Datoteku pripremamo unapred, kako bi navigator.share bio pozvan direktno na klik.
-function dodajDugmeZaDeljenje(card, qrUrl, nazivFajla) {
-    const shareBtn = document.createElement("button");
-    shareBtn.type = "button";
-    shareBtn.className = "qr-download-btn qr-share-btn";
-    shareBtn.textContent = "🟣 Podeli QR";
-    shareBtn.style.backgroundColor = "#7360f2";
-    shareBtn.style.color = "#ffffff";
-    shareBtn.disabled = true;
-    shareBtn.title = "Priprema slike za deljenje...";
-    card.appendChild(shareBtn);
-
-    let qrFile = null;
-    fetch(qrUrl)
-        .then(response => {
-            if (!response.ok) throw new Error("QR slika nije dostupna");
-            return response.blob();
-        })
-        .then(blob => {
-            if (!blob.size) throw new Error("Prazna QR slika");
-            qrFile = new File([blob], nazivFajla, { type: "image/png" });
-            shareBtn.disabled = false;
-            shareBtn.title = "Podeli PNG sliku preko Vibera ili druge aplikacije";
-        })
-        .catch(() => {
-            shareBtn.disabled = false;
-            shareBtn.title = "Deljenje nije dostupno; preuzmi sliku pomoću diskete";
-        });
-
-    shareBtn.addEventListener("click", async () => {
-        if (!qrFile) {
-            alert("Slika nije spremna za deljenje. Pokušaj opciju 'Sačuvaj QR'.");
-            return;
-        }
-        if (!navigator.share || !navigator.canShare || !navigator.canShare({ files: [qrFile] })) {
-            alert("Ovaj pregledač ne podržava deljenje PNG slike. Sačuvaj QR pomoću diskete, pa ga pošalji preko Vibera.");
-            return;
-        }
-        try {
-            await navigator.share({ files: [qrFile] });
-        } catch (error) {
-            if (error.name !== "AbortError") {
-                alert("Deljenje nije uspelo. Možeš sačuvati QR i poslati ga ručno.");
-            }
-        }
-    });
-}
-
 // --- STANJE APLIKACIJE ---
 let stanje = {
     userName: "",
@@ -390,8 +340,6 @@ function generisiQRKodove() {
             preuzmiQR(qrUrl, `ips-qr-zajednicki-${poOsobi}rsd.png`);
         });
         card.appendChild(downloadBtn);
-                dodajDugmeZaDeljenje(card, qrUrl, `ips-qr-${cistIme.toLowerCase()}-${dug}rsd.png`);
-            dodajDugmeZaDeljenje(card, qrUrl, `ips-qr-zajednicki-${poOsobi}rsd.png`);
 
         qrRezultatiContainer.appendChild(card);
         
