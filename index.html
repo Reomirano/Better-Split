@@ -30,3 +30,94 @@
         </ol>
       </div>
     </details>
+
+    <!-- SEKCIJA: Podaci o primaocu -->
+    <section class="card">
+      <h2>💳 Podaci o primaocu</h2>
+      <div class="input-group">
+        <label for="userName">Primalac:</label>
+        <input type="text" id="userName" placeholder="Ime i prezime primaoca">
+      </div>
+      <div class="input-group">
+        <label for="userBank">Broj računa primaoca:</label>
+        <input type="text" id="userBank" placeholder="npr. 115-0381621759195-19">
+      </div>
+      <div id="validAccountBanner" class="valid-banner" style="display: none;">
+        Validan račun: <span id="validAccountDisplay"></span>
+      </div>
+    </section>
+
+    <!-- SEKCIJA: Podaci o trošku -->
+    <section class="card">
+      <h2>🧾 Podaci o trošku</h2>
+      <div class="grid-2">
+        <div class="input-group">
+          <label for="vRacun">Iznos sa računa (RSD):</label>
+          <input type="number" id="vRacun" min="0" step="any" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="vDostava">Dostava / bakšiš (RSD):</label>
+          <input type="number" id="vDostava" min="0" step="any" placeholder="0">
+        </div>
+      </div>
+
+      <div class="metric-box">
+        <span class="metric-label">Ukupan iznos za naplatu:</span>
+        <span id="sumaUkupnoDisplay" class="metric-value">0 RSD</span>
+      </div>
+
+      <button type="button" id="btnNoviIznos" class="btn secondary-btn">🔄 Novi iznos</button>
+    </section>
+
+    <!-- SEKCIJA: Način podele -->
+    <section class="card">
+      <h2>⚖️ Način podele</h2>
+      <div class="pills-container">
+        <button type="button" class="pill-btn active" data-method="Ravnopravno">Ravnopravno</button>
+        <button type="button" class="pill-btn" data-method="Ručni unos">Ručni unos</button>
+      </div>
+
+      <!-- PANEL: Ravnopravno -->
+      <div id="panelRavnopravno">
+        <div class="input-group">
+          <label for="brojLjudi">Broj ljudi:</label>
+          <input type="number" id="brojLjudi" min="2" step="1" value="2">
+        </div>
+        <div id="infoRavnopravno" class="info-box" style="display: none;">
+          Iznos po osobi: <strong id="poOsobiDisplay">0 RSD</strong>
+        </div>
+      </div>
+
+      <!-- PANEL: Ručni unos -->
+      <div id="panelRucni" style="display: none;">
+        <div class="input-group">
+          <label for="novoImeInput">Dodaj učesnika (upiši ime i pritisni Enter):</label>
+          <input type="text" id="novoImeInput" placeholder="npr. Marko">
+        </div>
+
+        <div id="dostavaInfoBox" class="info-box" style="display: none; margin-bottom: 12px;">
+          Dostava po osobi: <strong id="dostavaPoOsobiDisplay">0 RSD</strong>
+        </div>
+
+        <div id="listaUcesnikaContainer"></div>
+        <div id="statusRazlikeContainer" style="margin-top: 10px;"></div>
+
+        <button type="button" id="btnObrisiListu" class="btn danger-btn" style="display: none; margin-top: 12px;">
+          🗑️ Obriši listu
+        </button>
+      </div>
+
+      <hr class="divider">
+
+      <button type="button" id="btnGenerisiQR" class="btn primary-btn" style="display: none;">
+        Generiši QR kodove
+      </button>
+    </section>
+
+    <!-- REZULTATI: QR KODOVI -->
+    <div id="qrRezultatiContainer"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
