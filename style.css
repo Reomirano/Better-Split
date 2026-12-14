@@ -486,30 +486,49 @@ input[type="number"]:focus {
 }
 
 #qrRezultatiContainer > div {
+    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 #qrRezultatiContainer > div > h4,
-#qrRezultatiContainer > div > .qr-image-wrapper,
-#qrRezultatiContainer > div > p,
-#qrRezultatiContainer > div > img,
-#qrRezultatiContainer > div > canvas {
+#qrRezultatiContainer > div > p {
     flex: 0 0 100%;
+    width: 100%;
+    text-align: center;
 }
 
-#qrRezultatiContainer > div > img,
-#qrRezultatiContainer > div > canvas {
-    align-self: center;
+#qrRezultatiContainer > div > .qr-image-wrapper,
+#qrRezultatiContainer > div > .qr-image-box {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#qrRezultatiContainer img,
+#qrRezultatiContainer canvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 14px;
+    padding: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 12px rgba(17, 28, 38, 0.06);
     max-width: 220px;
+    height: auto;
 }
 
 #qrRezultatiContainer button {
-    flex: 1 1 135px;
-    max-width: 175px;
-    margin-top: 6px !important;
+    flex: 0 1 165px;
+    width: auto;
+    margin-top: 8px !important;
     margin-left: 0 !important;
+    margin-right: 0 !important;
     padding: 11px 14px;
     border: none;
     border-radius: var(--radius-md);
