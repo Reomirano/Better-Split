@@ -657,3 +657,21 @@ footer .caption {
 footer .caption strong {
     color: var(--text-secondary);
 }
+
+.warning-box {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #92400E;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.error-box {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
