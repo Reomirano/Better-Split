@@ -486,33 +486,31 @@ input[type="number"]:focus {
 }
 
 #qrRezultatiContainer > div {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-top: 4px solid var(--brand-green);
-    border-radius: var(--radius-xl);
-    padding: 22px 18px;
-    text-align: center;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
-#qrRezultatiContainer img,
-#qrRezultatiContainer canvas {
-    border-radius: 14px;
-    padding: 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 12px rgba(17, 28, 38, 0.06);
+#qrRezultatiContainer > div > h4,
+#qrRezultatiContainer > div > .qr-image-wrapper,
+#qrRezultatiContainer > div > p,
+#qrRezultatiContainer > div > img,
+#qrRezultatiContainer > div > canvas {
+    flex: 0 0 100%;
+}
+
+#qrRezultatiContainer > div > img,
+#qrRezultatiContainer > div > canvas {
+    align-self: center;
     max-width: 220px;
-    height: auto;
 }
 
 #qrRezultatiContainer button {
-    margin-top: 6px;
-    padding: 11px 18px;
+    flex: 1 1 135px;
+    max-width: 175px;
+    margin-top: 6px !important;
+    margin-left: 0 !important;
+    padding: 11px 14px;
     border: none;
     border-radius: var(--radius-md);
     background: var(--brand-navy);
@@ -521,6 +519,7 @@ input[type="number"]:focus {
     font-size: 0.88rem;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.18s ease, transform 0.15s ease;
 }
 
