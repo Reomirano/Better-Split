@@ -8,31 +8,38 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- FLOATING PROZOR: Kako ovo radi? -->
+    <aside id="floatingHelp" class="floating-help" aria-label="Kako ovo radi?">
+        <button type="button" id="toggleFloatingHelp" class="floating-help-trigger" aria-expanded="false" aria-controls="floatingHelpPanel">
+            <span>Kako ovo radi?</span>
+            <span class="floating-help-icon" id="floatingHelpIcon">▲</span>
+        </button>
+        <div id="floatingHelpPanel" class="floating-help-panel" hidden>
+            <div class="floating-help-header">
+                <strong>Kako ovo radi?</strong>
+                <button type="button" id="closeFloatingHelp" class="floating-help-close" aria-label="Spusti uputstvo">▼</button>
+            </div>
+            <p class="floating-help-lead">Zaboravi na sitniš! Generiši <strong>NBS IPS QR kod</strong> i reši problem za 10 sekundi:</p>
+            <ol>
+                <li><strong>Tvoj račun (samo prvi put):</strong> Upiši svoje ime i broj tekućeg računa. Podaci ostaju sačuvani isključivo u tvom pregledaču za sledeći put.</li>
+                <li><strong>Iznos računa:</strong> Unesi cifru sa računa i dodaj dostavu ili bakšiš ako ih ima.</li>
+                <li><strong>Način podele:</strong>
+                    <ul>
+                        <li><strong>Ravnopravno:</strong> Upiši broj ljudi i dobijaš jedan zajednički QR kod za sve.</li>
+                        <li><strong>Ručni unos:</strong> Rasporedi iznose po učesnicima.</li>
+                    </ul>
+                </li>
+                <li><strong>Podeli:</strong> Uz opciju za deljenje, prosledi QR kod za <em>IPS Skeniraj</em>, koji može da se učita u svaku m-bank aplikaciju.</li>
+            </ol>
+        </div>
+    </aside>
+
     <div class="app-container">
         <!-- GLAVNI PANEL -->
         <header>
             <h1>🧾 Nemam sitno</h1>
-            <p class="subtitle" style="margin-top: 6px; opacity: 0.8; font-size: 0.95rem;">Brza podela računa preko NBS IPS QR koda — bez sitniša i diktiranja broja računa.</p>
+            <p class="subtitle">Brza podela računa preko NBS IPS QR koda — bez sitniša i diktiranja broja računa.</p>
         </header>
-
-        <!-- EKSPANDER: Kako ovo radi? -->
-        <details class="expander">
-            <summary>📖 Kako funkcioniše?</summary>
-            <div class="expander-content">
-                <p style="margin-bottom: 10px;">Zaboravi na sitniš! Generiši <strong>NBS IPS QR kod</strong> i reši problem za 10 sekundi:</p>
-                <ol>
-                    <li><strong>Tvoj račun (samo prvi put):</strong> Upiši svoje ime i broj tekućeg računa. Podaci ostaju sačuvani isključivo u tvom pregledaču za sledeći put.</li>
-                    <li><strong>Iznos računa:</strong> Unesi cifru sa računa i dodaj dostavu ili bakšiš ako ih ima.</li>
-                    <li><strong>Način podele:</strong>
-                        <ul>
-                            <li><strong>Ravnopravno:</strong> Upiši broj ljudi i dobijaš jedan zajednički QR kod za sve.</li>
-                            <li><strong>Ručni unos:</strong> Rasporedi iznose po učesnicima.</li>
-                        </ul>
-                    </li>
-                    <li><strong>Podeli:</strong> Uz opciju za deljenje, prosledi QR kod za <em>IPS Skeniraj</em>, koji može da se učita u svaku m-bank aplikaciju.</li>
-                </ol>
-            </div>
-        </details>
 
         <!-- SEKCIJA: Podaci o primaocu -->
         <section class="card">
@@ -51,8 +58,6 @@
                 Račun: <strong id="validAccountDisplay"></strong>
             </div>
         </section>
-
-        <hr class="divider">
 
         <!-- SEKCIJA: Podaci o trošku -->
         <section class="card">
@@ -73,8 +78,6 @@
                 <span id="sumaUkupnoDisplay" class="metric-value">0 RSD</span>
             </div>
         </section>
-
-        <hr class="divider">
 
         <!-- METODA PODELE -->
         <section>
@@ -111,17 +114,35 @@
         </section>
 
         <!-- QR SEKCIJA -->
-        <hr class="divider">
         <button id="btnGenerisiQR" class="btn primary-btn" style="display: none;">⚡ Generiši QR kodove</button>
         <div id="qrRezultatiContainer" style="margin-top: 20px;"></div>
 
         <!-- FOOTER / DISCLAIMER -->
-        <hr class="divider">
         <footer>
             <p class="caption"><strong>Napomena:</strong> Aplikacija generiše kodove isključivo za plaćanja u okviru <strong>IPS sistema Narodne banke Srbije</strong>. Pre potvrde transakcije u mBanking aplikaciji obavezno proverite unete podatke. Autor ne snosi odgovornost za pogrešne uplate.</p>
         </footer>
     </div>
 
+    <script>
+        (function () {
+            const trigger = document.getElementById("toggleFloatingHelp");
+            const closeBtn = document.getElementById("closeFloatingHelp");
+            const panel = document.getElementById("floatingHelpPanel");
+            const icon = document.getElementById("floatingHelpIcon");
+
+            if (!trigger || !closeBtn || !panel) return;
+
+            function setOpen(isOpen) {
+                panel.hidden = !isOpen;
+                trigger.setAttribute("aria-expanded", String(isOpen));
+                trigger.style.display = isOpen ? "none" : "inline-flex";
+                if (icon) icon.textContent = isOpen ? "▼" : "▲";
+            }
+
+            trigger.addEventListener("click", () => setOpen(true));
+            closeBtn.addEventListener("click", () => setOpen(false));
+        })();
+    </script>
     <script src="app.js"></script>
 </body>
 </html>
