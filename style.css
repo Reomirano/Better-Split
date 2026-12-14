@@ -2,6 +2,7 @@
 :root {
     --bg-app: #081c15;
     --bg-card: #1b4332;
+    --bg-input: #0a2219;
     --border-color: #2d6a4f;
     --accent-green: #52b788;
     --light-green: #b7e4c7;
@@ -20,7 +21,7 @@
 body {
     background-color: var(--bg-app);
     color: var(--text-color);
-    padding: 24px 12px 36px;
+    padding: 24px 12px 40px;
     display: flex;
     justify-content: center;
     line-height: 1.5;
@@ -34,7 +35,7 @@ body {
 }
 
 header {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 h1, h2, h3, h4, h5, h6, p, span, label, div {
@@ -42,14 +43,15 @@ h1, h2, h3, h4, h5, h6, p, span, label, div {
 }
 
 h1 {
-    font-size: 2.1rem;
+    font-size: 2.15rem;
     margin-bottom: 6px;
     letter-spacing: -0.02em;
 }
 
 h2 {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     margin-bottom: 14px;
+    letter-spacing: -0.01em;
 }
 
 /* Uklanjanje strelica (spinera) sa polja za unošenje brojeva */
@@ -65,15 +67,15 @@ input[type=number] {
 
 /* Ekspander */
 .expander {
-    background-color: var(--bg-card);
+    background-color: rgba(27, 67, 50, 0.55);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 14px 18px;
+    padding: 13px 18px;
     margin-bottom: 22px;
 }
 
 .expander summary {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--light-green);
     cursor: pointer;
@@ -105,9 +107,10 @@ input[type=number] {
 .card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 14px;
+    padding: 22px;
     margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .grid-2 {
@@ -131,52 +134,54 @@ input[type=number] {
 .input-group label {
     font-weight: 600;
     margin-bottom: 6px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    color: var(--light-green);
 }
 
 /* Input polja */
 input, textarea, select {
-    background-color: var(--bg-card);
+    background-color: var(--bg-input);
     color: var(--text-color);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 10px 14px;
+    border-radius: 9px;
+    padding: 11px 14px;
     font-size: 1rem;
     outline: none;
     width: 100%;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input::placeholder,
 textarea::placeholder {
     color: var(--placeholder-green);
-    opacity: 1;
+    opacity: 0.72;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
     border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.16);
 }
 
 /* Baneri i obaveštenja */
 .valid-banner {
     padding: 10px 14px;
-    background-color: var(--bg-app);
-    border-radius: 6px;
+    background-color: var(--bg-input);
+    border-radius: 8px;
     border-left: 4px solid var(--accent-green);
     margin-top: 10px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 500;
     color: var(--light-green);
 }
 
 .info-box {
-    background-color: var(--bg-app);
+    background-color: var(--bg-input);
     padding: 12px 14px;
     border-radius: 8px;
     border-left: 4px solid var(--accent-green);
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 1.05rem;
 }
 
@@ -200,28 +205,31 @@ select:focus {
 
 /* Metrika */
 .metric-box {
-    margin-top: 16px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(183, 228, 199, 0.14);
     display: flex;
     flex-direction: column;
 }
 
 .metric-label {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--light-green);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
 }
 
 .metric-value {
     color: var(--accent-green);
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .divider {
     border: none;
     border-top: 1px solid var(--border-color);
-    opacity: 0.55;
+    opacity: 0.35;
     margin: 24px 0;
 }
 
@@ -229,36 +237,43 @@ select:focus {
 .btn {
     width: 100%;
     padding: 12px 18px;
-    border-radius: 8px;
+    border-radius: 9px;
     font-weight: 600;
     border: none;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.15s ease;
-    font-size: 1.05rem;
+    font-size: 1rem;
     text-align: center;
 }
 
 .secondary-btn {
-    background-color: var(--border-color);
-    color: white;
-    font-size: 1.1rem;
-    padding: 12px 16px;
-    margin-top: 8px;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(8, 28, 21, 0.65);
+    color: var(--light-green);
+    border: 1px solid var(--border-color);
+    font-size: 0.92rem;
+    padding: 8px 14px;
+    margin-top: 6px;
 }
 
 .secondary-btn:hover {
-    background-color: var(--hover-green);
+    background-color: var(--border-color);
+    color: var(--text-color);
 }
 
 .primary-btn {
-    background-color: var(--border-color);
+    background: linear-gradient(135deg, var(--hover-green), var(--border-color));
     color: white;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     padding: 14px 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
 .primary-btn:hover {
-    background-color: var(--hover-green);
+    background: linear-gradient(135deg, var(--accent-green), var(--hover-green));
     transform: translateY(-1px);
 }
 
@@ -273,7 +288,7 @@ select:focus {
 
 /* Pills meni */
 .section-title {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: 12px;
 }
@@ -289,16 +304,17 @@ select:focus {
     background-color: var(--bg-card);
     color: var(--text-color);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 10px 12px;
+    border-radius: 9px;
+    padding: 11px 14px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .pill-btn.active {
-    background-color: var(--border-color);
+    background-color: var(--hover-green);
     border-color: var(--accent-green);
+    box-shadow: 0 0 0 2px rgba(82, 183, 136, 0.2);
 }
 
 /* Red za ručni unos učesnika */
@@ -337,10 +353,11 @@ select:focus {
 .qr-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 14px;
+    padding: 22px;
     margin-bottom: 16px;
     text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .qr-card h4 {
@@ -357,7 +374,7 @@ select:focus {
 .qr-image-box {
     background: white;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     display: inline-block;
 }
 
@@ -382,7 +399,7 @@ select:focus {
     }
 
     .expander summary {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
     }
 
     .participant-row {
@@ -401,7 +418,7 @@ select:focus {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: var(--bg-app);
+    background-color: var(--bg-input);
     color: var(--light-green);
     border: 1px solid var(--border-color);
     padding: 6px 14px;
