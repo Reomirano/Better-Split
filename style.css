@@ -73,7 +73,7 @@ h2 {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background-color: #1c2330;
+    background-color: #C04657;
     color: var(--text-primary);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
@@ -86,8 +86,8 @@ h2 {
 }
 
 .floating-help-trigger:hover {
-    background-color: #252e3f;
-    border-color: var(--accent);
+    background-color: #a63a49;
+    border-color: #C04657;
     transform: translateY(-2px);
 }
 
