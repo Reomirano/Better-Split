@@ -1,41 +1,46 @@
-/* --- TAMNO ZELENA TEMA --- */
+/* --- MODERN FINTECH DARK TEMA --- */
 :root {
-    --bg-app: #081c15;
-    --bg-card: #1b4332;
-    --bg-input: #0a2219;
-    --border-color: #2d6a4f;
-    --accent-green: #52b788;
-    --light-green: #b7e4c7;
-    --placeholder-green: #95d5b2;
-    --hover-green: #40916c;
-    --text-color: #ffffff;
+    --bg-app: #090c10;
+    --bg-card: #12171f;
+    --bg-input: #0b0f14;
+    --border-color: #232c3b;
+    --accent-green: #10b981;
+    --light-green: #d1fae5;
+    --placeholder-green: #6b778a;
+    --hover-green: #059669;
+    --text-color: #f8fafc;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
-    background-color: var(--bg-app);
+    background: radial-gradient(circle at top center, #111927 0%, #090c10 62%);
+    background-attachment: fixed;
     color: var(--text-color);
-    padding: 24px 12px 40px;
+    padding: 32px 14px 56px;
     display: flex;
     justify-content: center;
+    min-height: 100vh;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
 .app-container {
     width: 100%;
-    max-width: 700px;
-    background-color: var(--bg-app);
-    padding: 8px;
+    max-width: 620px;
+    background-color: transparent;
+    padding: 4px;
 }
 
 header {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 h1, h2, h3, h4, h5, h6, p, span, label, div {
@@ -43,15 +48,18 @@ h1, h2, h3, h4, h5, h6, p, span, label, div {
 }
 
 h1 {
-    font-size: 2.15rem;
+    font-size: 2.3rem;
+    font-weight: 800;
     margin-bottom: 6px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
 }
 
 h2 {
-    font-size: 1.3rem;
-    margin-bottom: 14px;
-    letter-spacing: -0.01em;
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+    color: #e2e8f0;
 }
 
 /* Uklanjanje strelica (spinera) sa polja za unošenje brojeva */
@@ -67,17 +75,18 @@ input[type=number] {
 
 /* Ekspander */
 .expander {
-    background-color: rgba(27, 67, 50, 0.55);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    background-color: rgba(18, 23, 31, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
     padding: 13px 18px;
     margin-bottom: 22px;
+    backdrop-filter: blur(8px);
 }
 
 .expander summary {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: var(--light-green);
+    color: #e2e8f0;
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -90,8 +99,9 @@ input[type=number] {
 
 .expander-content {
     margin-top: 14px;
-    padding-left: 18px;
-    line-height: 1.6;
+    padding-left: 16px;
+    line-height: 1.65;
+    color: #cbd5e1;
 }
 
 .expander-content ol,
@@ -105,12 +115,12 @@ input[type=number] {
 
 /* Kartice i kontejneri */
 .card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(22, 29, 40, 0.95) 0%, rgba(15, 20, 28, 0.98) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 18px;
     padding: 22px;
-    margin-bottom: 22px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    margin-bottom: 20px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .grid-2 {
@@ -126,122 +136,126 @@ input[type=number] {
 }
 
 .input-group {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: flex;
     flex-direction: column;
 }
 
 .input-group label {
     font-weight: 600;
-    margin-bottom: 6px;
-    font-size: 0.92rem;
-    color: var(--light-green);
+    margin-bottom: 7px;
+    font-size: 0.86rem;
+    letter-spacing: 0.01em;
+    color: #94a3b8;
 }
 
 /* Input polja */
 input, textarea, select {
     background-color: var(--bg-input);
     color: var(--text-color);
-    border: 1px solid var(--border-color);
-    border-radius: 9px;
-    padding: 11px 14px;
-    font-size: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 1.02rem;
     outline: none;
     width: 100%;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 input::placeholder,
 textarea::placeholder {
     color: var(--placeholder-green);
-    opacity: 0.72;
+    opacity: 0.75;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
+    background-color: #070a0e;
     border-color: var(--accent-green);
-    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.16);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
 }
 
 /* Baneri i obaveštenja */
 .valid-banner {
-    padding: 10px 14px;
-    background-color: var(--bg-input);
-    border-radius: 8px;
-    border-left: 4px solid var(--accent-green);
-    margin-top: 10px;
-    font-size: 0.98rem;
+    padding: 11px 14px;
+    background-color: rgba(16, 185, 129, 0.08);
+    border-radius: 11px;
+    border-left: 3px solid var(--accent-green);
+    margin-top: 12px;
+    font-size: 0.95rem;
     font-weight: 500;
     color: var(--light-green);
 }
 
 .info-box {
-    background-color: var(--bg-input);
-    padding: 12px 14px;
-    border-radius: 8px;
-    border-left: 4px solid var(--accent-green);
-    margin-top: 12px;
-    font-size: 1.05rem;
+    background-color: rgba(16, 185, 129, 0.08);
+    padding: 13px 16px;
+    border-radius: 11px;
+    border-left: 3px solid var(--accent-green);
+    margin-top: 14px;
+    font-size: 1.06rem;
+    color: #ecfdf5;
 }
 
 .warning-box {
-    background-color: #382c0b;
+    background-color: rgba(245, 158, 11, 0.12);
     padding: 12px 14px;
-    border-radius: 8px;
-    border-left: 4px solid #ffb703;
-    color: #ffb703;
+    border-radius: 11px;
+    border-left: 3px solid #f59e0b;
+    color: #fbbf24;
     font-weight: 600;
 }
 
 .error-box {
-    background-color: #3d1414;
+    background-color: rgba(239, 68, 68, 0.12);
     padding: 12px 14px;
-    border-radius: 8px;
-    border-left: 4px solid #e63946;
-    color: #ff6b6b;
+    border-radius: 11px;
+    border-left: 3px solid #ef4444;
+    color: #f87171;
     font-weight: 600;
 }
 
 /* Metrika */
 .metric-box {
     margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(183, 228, 199, 0.14);
+    padding: 16px 18px;
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, rgba(11, 15, 20, 0.85) 100%);
+    border-radius: 14px;
+    border: 1px solid rgba(16, 185, 129, 0.24);
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .metric-label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--light-green);
-    margin-bottom: 2px;
+    color: #94a3b8;
 }
 
 .metric-value {
-    color: var(--accent-green);
-    font-size: 1.9rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    color: #34d399;
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
 }
 
 .divider {
-    border: none;
-    border-top: 1px solid var(--border-color);
-    opacity: 0.35;
-    margin: 24px 0;
+    display: none;
 }
 
 /* Dugmad */
 .btn {
     width: 100%;
     padding: 12px 18px;
-    border-radius: 9px;
-    font-weight: 600;
+    border-radius: 11px;
+    font-weight: 700;
     border: none;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.15s ease;
+    transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease, filter 0.18s ease;
     font-size: 1rem;
     text-align: center;
 }
@@ -251,45 +265,51 @@ select:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(8, 28, 21, 0.65);
-    color: var(--light-green);
-    border: 1px solid var(--border-color);
-    font-size: 0.92rem;
-    padding: 8px 14px;
+    background-color: rgba(148, 163, 184, 0.06);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 13px;
     margin-top: 6px;
 }
 
 .secondary-btn:hover {
-    background-color: var(--border-color);
-    color: var(--text-color);
+    background-color: rgba(148, 163, 184, 0.14);
+    border-color: rgba(148, 163, 184, 0.38);
+    color: #ffffff;
 }
 
 .primary-btn {
-    background: linear-gradient(135deg, var(--hover-green), var(--border-color));
-    color: white;
-    font-size: 1.1rem;
-    padding: 14px 18px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #04130d;
+    font-size: 1.12rem;
+    font-weight: 800;
+    padding: 15px 20px;
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
 }
 
 .primary-btn:hover {
-    background: linear-gradient(135deg, var(--accent-green), var(--hover-green));
+    filter: brightness(1.08);
     transform: translateY(-1px);
+    box-shadow: 0 14px 34px rgba(16, 185, 129, 0.38);
 }
 
 .danger-btn {
-    background-color: #9b2226;
-    color: white;
+    background-color: rgba(153, 27, 27, 0.85);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #ffffff;
 }
 
 .danger-btn:hover {
-    background-color: #ae2012;
+    background-color: #b91c1c;
 }
 
 /* Pills meni */
 .section-title {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
+    color: #e2e8f0;
     margin-bottom: 12px;
 }
 
@@ -297,24 +317,33 @@ select:focus {
     display: flex;
     gap: 10px;
     margin-bottom: 16px;
+    background-color: rgba(18, 23, 31, 0.8);
+    padding: 5px;
+    border-radius: 13px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .pill-btn {
     flex: 1;
-    background-color: var(--bg-card);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: #94a3b8;
+    border: 1px solid transparent;
     border-radius: 9px;
-    padding: 11px 14px;
-    font-weight: 600;
+    padding: 10px 14px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
+}
+
+.pill-btn:hover {
+    color: #f8fafc;
 }
 
 .pill-btn.active {
-    background-color: var(--hover-green);
-    border-color: var(--accent-green);
-    box-shadow: 0 0 0 2px rgba(82, 183, 136, 0.2);
+    background: linear-gradient(135deg, #1e293b 0%, #162032 100%);
+    color: #ffffff;
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Red za ručni unos učesnika */
@@ -336,28 +365,30 @@ select:focus {
 
 .participant-delete {
     flex: 0.6;
-    background-color: #3d1414;
-    border: 1px solid #e63946;
-    color: white;
-    border-radius: 6px;
-    padding: 8px;
+    background-color: rgba(127, 29, 29, 0.45);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    color: #fecaca;
+    border-radius: 9px;
+    padding: 9px;
     cursor: pointer;
     font-size: 1rem;
+    transition: all 0.18s ease;
 }
 
 .participant-delete:hover {
-    background-color: #e63946;
+    background-color: #dc2626;
+    color: #ffffff;
 }
 
 /* QR Rezultati kartica */
 .qr-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 16px;
+    background: linear-gradient(180deg, rgba(22, 29, 40, 0.96) 0%, rgba(14, 19, 27, 0.99) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 18px;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
 }
 
 .qr-card h4 {
@@ -372,10 +403,11 @@ select:focus {
 }
 
 .qr-image-box {
-    background: white;
-    padding: 12px;
-    border-radius: 10px;
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 14px;
     display: inline-block;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
 }
 
 .qr-image-box img {
@@ -386,30 +418,40 @@ select:focus {
 }
 
 /* Footer / Caption */
+footer {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
 .caption {
-    font-size: 0.85rem;
-    color: #a3b18a;
-    line-height: 1.5;
+    font-size: 0.82rem;
+    color: #64748b;
+    line-height: 1.55;
 }
 
 /* Mobilna prilagođavanja */
 @media (max-width: 480px) {
     h1 {
-        font-size: 1.75rem;
+        font-size: 1.9rem;
+    }
+
+    .metric-value {
+        font-size: 1.6rem;
     }
 
     .expander summary {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
     .participant-row {
         flex-direction: column;
         align-items: stretch;
         gap: 6px;
-        background: rgba(27, 67, 50, 0.5);
+        background: rgba(15, 20, 28, 0.7);
         padding: 10px;
-        border-radius: 8px;
-        border: 1px solid var(--border-color);
+        border-radius: 11px;
+        border: 1px solid rgba(148, 163, 184, 0.15);
     }
 }
 
@@ -419,20 +461,21 @@ select:focus {
     align-items: center;
     gap: 6px;
     background-color: var(--bg-input);
-    color: var(--light-green);
-    border: 1px solid var(--border-color);
-    padding: 6px 14px;
-    border-radius: 6px;
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 8px 14px;
+    border-radius: 9px;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    margin-top: 12px;
+    margin-top: 14px;
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
+    transition: all 0.18s ease-in-out;
 }
 
 .qr-download-btn:hover {
-    background-color: var(--border-color);
-    color: white;
+    background-color: rgba(16, 185, 129, 0.14);
+    border-color: var(--accent-green);
+    color: #ffffff;
     transform: translateY(-1px);
 }
