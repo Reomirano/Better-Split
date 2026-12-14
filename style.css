@@ -1,68 +1,160 @@
-/* --- MODERN FINTECH DARK TEMA --- */
+/* --- MODERN APP UI (HIGH CONTRAST) --- */
 :root {
-    --bg-app: #090c10;
-    --bg-card: #12171f;
-    --bg-input: #0b0f14;
-    --border-color: #232c3b;
-    --accent-green: #10b981;
-    --light-green: #d1fae5;
-    --placeholder-green: #6b778a;
-    --hover-green: #059669;
-    --text-color: #f8fafc;
+    --bg-app: #0c0f14;
+    --bg-surface: #151a23;
+    --bg-input: #0a0d12;
+    --border-subtle: #283141;
+    --border-strong: #3b475e;
+    --accent: #22c55e;
+    --accent-hover: #16a34a;
+    --accent-soft: rgba(34, 197, 94, 0.14);
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
-    background: radial-gradient(circle at top center, #111927 0%, #090c10 62%);
-    background-attachment: fixed;
-    color: var(--text-color);
-    padding: 32px 14px 56px;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    padding: 28px 14px 88px;
     display: flex;
     justify-content: center;
-    min-height: 100vh;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
 
 .app-container {
     width: 100%;
-    max-width: 620px;
-    background-color: transparent;
-    padding: 4px;
+    max-width: 600px;
 }
 
 header {
     margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-h1, h2, h3, h4, h5, h6, p, span, label, div {
-    color: var(--text-color);
 }
 
 h1 {
-    font-size: 2.3rem;
+    font-size: 2.2rem;
     font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
     margin-bottom: 6px;
-    letter-spacing: -0.035em;
+}
+
+.subtitle {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
 }
 
 h2 {
-    font-size: 1.18rem;
+    font-size: 1.15rem;
     font-weight: 700;
+    color: var(--text-primary);
     margin-bottom: 16px;
-    letter-spacing: -0.015em;
-    color: #e2e8f0;
 }
 
-/* Uklanjanje strelica (spinera) sa polja za unošenje brojeva */
+/* Floating prozor: Kako ovo radi? */
+.floating-help {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1000;
+    max-width: min(380px, calc(100vw - 36px));
+}
+
+.floating-help-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #1c2330;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.floating-help-trigger:hover {
+    background-color: #252e3f;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.floating-help-icon {
+    font-size: 0.75rem;
+    color: var(--accent);
+}
+
+.floating-help-panel {
+    background-color: #161b24;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.floating-help-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 1.05rem;
+}
+
+.floating-help-close {
+    background-color: #232b3a;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.floating-help-close:hover {
+    background-color: #2e384b;
+}
+
+.floating-help-lead {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.floating-help-panel ol,
+.floating-help-panel ul {
+    padding-left: 18px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.floating-help-panel li {
+    margin-bottom: 8px;
+}
+
+.floating-help-panel strong {
+    color: var(--text-primary);
+}
+
+/* Uklanjanje strelica sa numeričkih polja */
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -73,54 +165,14 @@ input[type=number] {
     -moz-appearance: textfield;
 }
 
-/* Ekspander */
-.expander {
-    background-color: rgba(18, 23, 31, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 14px;
-    padding: 13px 18px;
-    margin-bottom: 22px;
-    backdrop-filter: blur(8px);
-}
-
-.expander summary {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #e2e8f0;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: center;
-}
-
-.expander summary::-webkit-details-marker {
-    display: none;
-}
-
-.expander-content {
-    margin-top: 14px;
-    padding-left: 16px;
-    line-height: 1.65;
-    color: #cbd5e1;
-}
-
-.expander-content ol,
-.expander-content ul {
-    margin-left: 12px;
-}
-
-.expander-content li {
-    margin-bottom: 8px;
-}
-
-/* Kartice i kontejneri */
+/* Kartice */
 .card {
-    background: linear-gradient(180deg, rgba(22, 29, 40, 0.95) 0%, rgba(15, 20, 28, 0.98) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 18px;
-    padding: 22px;
-    margin-bottom: 20px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .grid-2 {
@@ -136,7 +188,7 @@ input[type=number] {
 }
 
 .input-group {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
 }
@@ -144,85 +196,83 @@ input[type=number] {
 .input-group label {
     font-weight: 600;
     margin-bottom: 7px;
-    font-size: 0.86rem;
-    letter-spacing: 0.01em;
-    color: #94a3b8;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
 }
 
-/* Input polja */
+/* Polja za unos */
 input, textarea, select {
     background-color: var(--bg-input);
-    color: var(--text-color);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 11px;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
     padding: 12px 14px;
-    font-size: 1.02rem;
+    font-size: 1rem;
     outline: none;
     width: 100%;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: var(--placeholder-green);
-    opacity: 0.75;
+    color: var(--text-muted);
+    opacity: 1;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    background-color: #070a0e;
-    border-color: var(--accent-green);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 /* Baneri i obaveštenja */
 .valid-banner {
     padding: 11px 14px;
-    background-color: rgba(16, 185, 129, 0.08);
-    border-radius: 11px;
-    border-left: 3px solid var(--accent-green);
-    margin-top: 12px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--light-green);
+    background-color: var(--accent-soft);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    margin-top: 10px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #dcfce7;
 }
 
 .info-box {
-    background-color: rgba(16, 185, 129, 0.08);
+    background-color: var(--accent-soft);
     padding: 13px 16px;
-    border-radius: 11px;
-    border-left: 3px solid var(--accent-green);
-    margin-top: 14px;
-    font-size: 1.06rem;
-    color: #ecfdf5;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    margin-top: 12px;
+    font-size: 1.05rem;
+    color: var(--text-primary);
 }
 
 .warning-box {
-    background-color: rgba(245, 158, 11, 0.12);
+    background-color: rgba(245, 158, 11, 0.16);
     padding: 12px 14px;
-    border-radius: 11px;
-    border-left: 3px solid #f59e0b;
-    color: #fbbf24;
+    border-radius: 10px;
+    border-left: 4px solid #f59e0b;
+    color: #fde68a;
     font-weight: 600;
 }
 
 .error-box {
-    background-color: rgba(239, 68, 68, 0.12);
+    background-color: rgba(239, 68, 68, 0.16);
     padding: 12px 14px;
-    border-radius: 11px;
-    border-left: 3px solid #ef4444;
-    color: #f87171;
+    border-radius: 10px;
+    border-left: 4px solid #ef4444;
+    color: #fecaca;
     font-weight: 600;
 }
 
 /* Metrika */
 .metric-box {
-    margin-top: 18px;
-    padding: 16px 18px;
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, rgba(11, 15, 20, 0.85) 100%);
-    border-radius: 14px;
-    border: 1px solid rgba(16, 185, 129, 0.24);
+    margin-top: 16px;
+    padding: 15px 18px;
+    background-color: var(--bg-input);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -230,16 +280,16 @@ select:focus {
 }
 
 .metric-label {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--text-secondary);
 }
 
 .metric-value {
-    color: #34d399;
-    font-size: 1.95rem;
+    color: #4ade80;
+    font-size: 1.9rem;
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
@@ -251,11 +301,11 @@ select:focus {
 .btn {
     width: 100%;
     padding: 12px 18px;
-    border-radius: 11px;
+    border-radius: 10px;
     font-weight: 700;
     border: none;
     cursor: pointer;
-    transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    transition: background-color 0.15s ease, transform 0.15s ease;
     font-size: 1rem;
     text-align: center;
 }
@@ -265,51 +315,48 @@ select:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(148, 163, 184, 0.06);
-    color: #cbd5e1;
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    font-size: 0.84rem;
+    background-color: #222a38;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 7px 13px;
-    margin-top: 6px;
+    padding: 8px 14px;
+    margin-top: 4px;
 }
 
 .secondary-btn:hover {
-    background-color: rgba(148, 163, 184, 0.14);
-    border-color: rgba(148, 163, 184, 0.38);
-    color: #ffffff;
+    background-color: #2c3749;
 }
 
 .primary-btn {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    color: #04130d;
-    font-size: 1.12rem;
+    background-color: var(--accent);
+    color: #052e16;
+    font-size: 1.1rem;
     font-weight: 800;
     padding: 15px 20px;
-    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+    box-shadow: 0 10px 24px rgba(34, 197, 94, 0.25);
 }
 
 .primary-btn:hover {
-    filter: brightness(1.08);
+    background-color: var(--accent-hover);
+    color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 14px 34px rgba(16, 185, 129, 0.38);
 }
 
 .danger-btn {
-    background-color: rgba(153, 27, 27, 0.85);
-    border: 1px solid rgba(248, 113, 113, 0.35);
-    color: #ffffff;
+    background-color: #b91c1c;
+    color: var(--text-primary);
 }
 
 .danger-btn:hover {
-    background-color: #b91c1c;
+    background-color: #991b1b;
 }
 
-/* Pills meni */
+/* Metoda podele (pills) */
 .section-title {
     font-size: 1.15rem;
     font-weight: 700;
-    color: #e2e8f0;
+    color: var(--text-primary);
     margin-bottom: 12px;
 }
 
@@ -317,33 +364,29 @@ select:focus {
     display: flex;
     gap: 10px;
     margin-bottom: 16px;
-    background-color: rgba(18, 23, 31, 0.8);
-    padding: 5px;
-    border-radius: 13px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .pill-btn {
     flex: 1;
-    background-color: transparent;
-    color: #94a3b8;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    padding: 10px 14px;
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: all 0.15s ease;
 }
 
 .pill-btn:hover {
-    color: #f8fafc;
+    color: var(--text-primary);
+    border-color: var(--border-strong);
 }
 
 .pill-btn.active {
-    background: linear-gradient(135deg, #1e293b 0%, #162032 100%);
-    color: #ffffff;
-    border-color: rgba(16, 185, 129, 0.45);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    background-color: #232c3d;
+    color: var(--text-primary);
+    border-color: var(--accent);
 }
 
 /* Red za ručni unos učesnika */
@@ -365,30 +408,28 @@ select:focus {
 
 .participant-delete {
     flex: 0.6;
-    background-color: rgba(127, 29, 29, 0.45);
-    border: 1px solid rgba(248, 113, 113, 0.4);
-    color: #fecaca;
-    border-radius: 9px;
+    background-color: #7f1d1d;
+    border: 1px solid #ef4444;
+    color: var(--text-primary);
+    border-radius: 8px;
     padding: 9px;
     cursor: pointer;
     font-size: 1rem;
-    transition: all 0.18s ease;
 }
 
 .participant-delete:hover {
     background-color: #dc2626;
-    color: #ffffff;
 }
 
-/* QR Rezultati kartica */
+/* QR kartica */
 .qr-card {
-    background: linear-gradient(180deg, rgba(22, 29, 40, 0.96) 0%, rgba(14, 19, 27, 0.99) 100%);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    border-radius: 18px;
-    padding: 24px;
-    margin-bottom: 18px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 16px;
     text-align: center;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
 .qr-card h4 {
@@ -405,9 +446,8 @@ select:focus {
 .qr-image-box {
     background: #ffffff;
     padding: 14px;
-    border-radius: 14px;
+    border-radius: 12px;
     display: inline-block;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
 }
 
 .qr-image-box img {
@@ -417,52 +457,13 @@ select:focus {
     margin: 0 auto;
 }
 
-/* Footer / Caption */
-footer {
-    margin-top: 30px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
-}
-
-.caption {
-    font-size: 0.82rem;
-    color: #64748b;
-    line-height: 1.55;
-}
-
-/* Mobilna prilagođavanja */
-@media (max-width: 480px) {
-    h1 {
-        font-size: 1.9rem;
-    }
-
-    .metric-value {
-        font-size: 1.6rem;
-    }
-
-    .expander summary {
-        font-size: 1rem;
-    }
-
-    .participant-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        background: rgba(15, 20, 28, 0.7);
-        padding: 10px;
-        border-radius: 11px;
-        border: 1px solid rgba(148, 163, 184, 0.15);
-    }
-}
-
-/* Diskretno dugme za preuzimanje QR koda */
 .qr-download-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: var(--bg-input);
-    color: #e2e8f0;
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    background-color: #222a38;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
     padding: 8px 14px;
     border-radius: 9px;
     font-size: 0.9rem;
@@ -470,12 +471,41 @@ footer {
     text-decoration: none;
     margin-top: 14px;
     cursor: pointer;
-    transition: all 0.18s ease-in-out;
 }
 
 .qr-download-btn:hover {
-    background-color: rgba(16, 185, 129, 0.14);
-    border-color: var(--accent-green);
-    color: #ffffff;
-    transform: translateY(-1px);
+    background-color: #2d3748;
+}
+
+/* Footer */
+footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.caption {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.85rem;
+    }
+
+    .metric-value {
+        font-size: 1.6rem;
+    }
+
+    .participant-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        background-color: var(--bg-input);
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+    }
 }
