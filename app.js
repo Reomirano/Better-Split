@@ -286,7 +286,7 @@ function osveziProracune() {
             const ostatak = stanje.vRacun - trenutnaSumaStavki;
 
             if (Math.abs(ostatak) < 0.01 && sumaUkupno > 0) {
-                statusRazlikeContainer.innerHTML = `<div class="info-box">Izbori su potpuno izbalansirani! (Dostava se dodaje automatski na QR)</div>`;
+                statusRazlikeContainer.innerHTML = `<div class="info-box">Iznos je raspoređen!</div>`;
                 validnaPodelaFlag = true;
             } else if (ostatak > 0) {
                 statusRazlikeContainer.innerHTML = `<div class="warning-box">Preostalo od računa: <strong>${formatirajBrojSaTackom(ostatak)} RSD</strong></div>`;
