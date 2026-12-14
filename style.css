@@ -63,7 +63,7 @@ h2 {
 /* Floating prozor: Kako ovo radi? */
 .floating-help {
     position: fixed;
-    right: 18px;
+    right: 24px;
     bottom: 18px;
     z-index: 1000;
     max-width: min(380px, calc(100vw - 36px));
