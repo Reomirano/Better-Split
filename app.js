@@ -146,7 +146,6 @@ const validAccountDisplay = document.getElementById("validAccountDisplay");
 
 const inputVRacun = document.getElementById("vRacun");
 const inputVDostava = document.getElementById("vDostava");
-const btnNoviIznos = document.getElementById("btnNoviIznos");
 const sumaUkupnoDisplay = document.getElementById("sumaUkupnoDisplay");
 
 const pillBtns = document.querySelectorAll(".pill-btn");
@@ -188,22 +187,6 @@ inputVRacun.addEventListener("input", (e) => {
 
 inputVDostava.addEventListener("input", (e) => {
     stanje.vDostava = parseFloat(e.target.value) || 0;
-    osveziProracune();
-});
-
-btnNoviIznos.addEventListener("click", () => {
-    stanje.vRacun = 0;
-    stanje.vDostava = 0;
-    stanje.brojLjudi = 2;
-    stanje.clanoviUcesnici = [];
-    stanje.rucniIznosi = {};
-    
-    inputVRacun.value = "";
-    inputVDostava.value = "";
-    brojLjudiInput.value = "2";
-    novoImeInput.value = "";
-    qrRezultatiContainer.innerHTML = "";
-    
     osveziProracune();
 });
 
