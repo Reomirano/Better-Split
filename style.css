@@ -509,3 +509,27 @@ footer {
         border: 1px solid var(--border-subtle);
     }
 }
+
+/* Zaglavlje kartice sa dugmetom u istom redu */
+.card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card-header-row h2 {
+    margin-bottom: 0;
+}
+
+.card-header-row .secondary-btn {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+/* Iznos i dostava uvek jedno pored drugog */
+.grid-2-inline {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
