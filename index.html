@@ -61,18 +61,20 @@
 
         <!-- SEKCIJA: Podaci o trošku -->
         <section class="card">
-            <h2>🧾 Koliki je račun?</h2>
-            <div class="grid-2">
+            <div class="card-header-row">
+                <h2>🧾 Koliki je račun?</h2>
+                <button id="btnNoviIznos" class="btn secondary-btn">🔄 Resetuj iznose</button>
+            </div>
+            <div class="grid-2 grid-2-inline">
                 <div class="input-group">
                     <label for="vRacun">Iznos sa računa (RSD):</label>
                     <input type="text" inputmode="numeric" id="vRacun" placeholder="0">
                 </div>
                 <div class="input-group">
-                    <label for="vDostava">Dostava / bakšiš (RSD):</label>
+                    <label for="vDostava">Dostava (RSD):</label>
                     <input type="text" inputmode="numeric" id="vDostava" placeholder="0">
                 </div>
             </div>
-            <button id="btnNoviIznos" class="btn secondary-btn">🔄 Resetuj iznose</button>
             <div class="metric-box">
                 <span class="metric-label">Ukupno</span>
                 <span id="sumaUkupnoDisplay" class="metric-value">0 RSD</span>
