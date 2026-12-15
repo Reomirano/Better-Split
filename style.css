@@ -237,19 +237,6 @@ input[type="number"]:focus {
 }
 
 /* METRIC BOX (FINTECH DIGITAL RECEIPT DISPLAY) */
-.metric-box {
-    margin-top: 16px;
-    padding: 16px 18px;
-    background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-navy-light) 100%);
-    border-radius: var(--radius-lg);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    color: #FFFFFF;
-    position: relative;
-    overflow: hidden;
-}
 
 .metric-box {
     margin-top: 16px;
@@ -292,23 +279,8 @@ input[type="number"]:focus {
 }
 
 /* SPLIT METHOD SECTION & SEGMENTED CONTROL */
-.split-section {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.section-header-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 4px;
-}
-
-.section-title {
-    font-size: 1.02rem;
-    font-weight: 700;
-    color: var(--text-primary);
+.split-section .pills-container {
+    margin-bottom: 16px;
 }
 
 .pills-container {
