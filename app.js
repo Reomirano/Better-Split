@@ -426,7 +426,7 @@ function generisiQRKodove() {
                 const detaljDostave = fiksnaDostava > 0
                     ? ` (${formatirajBrojSaTackom(dug)} + ${formatirajBrojSaTackom(Math.round(fiksnaDostava))} RSD dostava)`
                     : "";
-                const tekstPoruke = `Ćao ${ime}, tvoj deo iznosi ${formatirajBrojSaTackom(ukupanDug)} RSD${detaljDostave}.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
+                const tekstPoruke = `Zdravo, tvoj deo iznosi ${formatirajBrojSaTackom(ukupanDug)} RSD${detaljDostave}.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
 
                 const card = document.createElement("div");
                 card.className = "qr-card";
