@@ -100,7 +100,7 @@ let stanje = {
     rucniIznosi: {}
 };
 
-const KLJUC_PRIMAOC = "betterSplit_primalac_v1";
+const KLJUC_PRIMAOC = "betterSplit__v1";
 
 function sacuvajPrimaoca() {
   try {
@@ -372,7 +372,7 @@ function generisiQRKodove() {
         const ipsData = `K:PR|V:01|C:1|R:${cRacun}|N:${imePrimaoca}|I:RSD${izFmt}|SF:289|S:podela`;
         const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ipsData)}`;
         const nazivFajla = `ips-qr-zajednicki-${poOsobi}rsd.png`;
-        const tekstPoruke = `Tvoj deo iznosi ${formatirajBrojSaTackom(poOsobi)} RSD.\nPrimalac: ${stanje.userName.trim()}\nRačun: ${racunZaPrikaz}`;
+        const tekstPoruke = `Tvoj deo iznosi ${formatirajBrojSaTackom(poOsobi)} RSD.\nPrimalac: ${stanje.userName.trim()}\nReši se sitniša na nemamsitno.rs`;
 
         const card = document.createElement("div");
         card.className = "qr-card";
